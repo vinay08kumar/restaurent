@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Track Your Order</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="track.css">
+</head>
+
+<body>
+    <h2>Track Your Order</h2>
+<div id="orders"></div>
+
+<style>
+  .order-box {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 15px;
+    border-radius: 10px;
+  }
+
+  .steps {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  .step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+  }
+
+  .step::before {
+    content: "";
+    height: 4px;
+    background: #ccc;
+    position: absolute;
+    top: 10px;
+    left: -50%;
+    width: 100%;
+    z-index: -1;
+  }
+
+  .step:first-child::before {
+    display: none;
+  }
+
+  .circle {
+    width: 20px;
+    height: 20px;
+    background: #ccc;
+    border-radius: 50%;
+    margin: auto;
+  }
+
+  .active .circle {
+    background: green;
+  }
+
+  .label {
+    font-size: 12px;
+    margin-top: 5px;
+  }
+</style>
+
+<div class="container">
+
+  <h1>🍽️ Track Your Order</h1>
+
+  <div class="order-card">
+    <h3 id="orderId"></h3>
+
+    <!-- Progress Steps -->
+    <div class="steps">
+
+      <div class="step" id="step-pending">Pending</div>
+      <div class="step" id="step-preparing">Preparing</div>
+      <div class="step" id="step-ready">Ready</div>
+      <div class="step" id="step-completed">Completed</div>
+
+    </div>
+    <div class="steps">
+
+  <!-- <div class="step" id="step-pending">Pending</div> -->
+  <div class="step" id="step-accepted">Accepted</div>
+  <!-- <div class="step" id="step-preparing">Preparing</div> -->
+  <!-- <div class="step" id="step-ready">Ready</div>
+  <div class="step" id="step-completed">Completed</div> -->
+
+</div>
+
+<!-- Progress Bar -->
+<div class="progress-bar">
+  <div class="progress" id="progress"></div>
+</div>
+
+<p id="statusText"></p>
+<p id="timeEstimate"></p>
+<p id="extraInfo"></p>
+
+    <p id="statusText"></p>
+
+  </div>
+
+</div>
+
+<script src="track.js">
+    onSnapshot(collection(db, "orders"), (snapshot) => {
+  let output = "";
+
+  snapshot.forEach((doc) => {
+    let data = doc.data();
+
+    output += `
+      <div>
+        <h3>${data.name}</h3>
+        <p>${data.item}</p>
+        <p>Status: ${data.status}</p>
+      </div>
+    `;
+  });
+
+  document.getElementById("orders").innerHTML = output;
+});
+</script>
+
+</body>
+</html>

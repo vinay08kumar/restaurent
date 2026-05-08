@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+</head>
+<body>
+
+<h2>Admin - Manage Orders</h2>
+<h1 style="color:red;">TEST ADMIN PAGE</h1>
+<div id="orders"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, collection, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDRSKKj1WeYiwy89K3i4l0_2O1bPtlAvlM",
+    authDomain: "restaurent-08.firebaseapp.com",
+    projectId: "restaurent-08",
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const statuses = ["Pending", "Preparing", "Ready", "Completed"];
+
+  onSnapshot(collection(db, "orders"), (snapshot) => {
+    let output = "";
+
+    snapshot.forEach((docSnap) => {
+      let data = docSnap.data();
+
+      let buttons = statuses.map(status => {
+        return `<button onclick="updateStatus('${docSnap.id}', '${status}')">${status}</button>`;
+      }).join(" ");
+
+      output += `
+        <div style="border:1px solid black; padding:10px; margin:10px;">
+          <h3>${data.name}</h3>
+          <p>${data.item}</p>
+          <p>Current: ${data.status}</p>
+          ${buttons}
+        </div>
+      `;
+    });
+
+    document.getElementById("orders").innerHTML = output;
+  });
+console.log("🔥 Admin script started");
+
+alert("Admin JS loaded");
+
+  window.updateStatus = async function(id, status) {
+    const orderRef = doc(db, "orders", id);
+    await updateDoc(orderRef, { status });
+
+  };
+</script>
+
+</body>
+</html>

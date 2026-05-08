@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Analytics | Tadka Pickles CRM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="manager.css">
+</head>
+<body class="dark-theme">
+
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" id="mobileToggle">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h2>Admin HQ</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-view="dashboard">
+                <i class="fa-solid fa-border-all"></i>
+                <span>Overview</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-receipt"></i>
+                <span>All Orders</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Staff Management</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>System Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Dashboard Header -->
+        <header class="top-header">
+            <div class="header-info">
+                <h1>Command Center</h1>
+                <p id="currentDate">Real-time restaurant analytics and floor monitoring.</p>
+            </div>
+            <div class="header-actions">
+                <button class="export-btn" onclick="window.print()">
+                    <i class="fa-solid fa-download"></i> Export Report
+                </button>
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI Statistic Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card glass-panel">
+                <div class="kpi-icon revenue-icon"><i class="fa-solid fa-wallet"></i></div>
+                <div class="kpi-data">
+                    <h3>Total Revenue</h3>
+                    <p id="kpiRevenue">$0.00</p>
+                </div>
+            </div>
+            <div class="kpi-card glass-panel">
+                <div class="kpi-icon orders-icon"><i class="fa-solid fa-receipt"></i></div>
+                <div class="kpi-data">
+                    <h3>Total Orders</h3>
+                    <p id="kpiOrders">0</p>
+                </div>
+            </div>
+            <div class="kpi-card glass-panel">
+                <div class="kpi-icon pending-icon"><i class="fa-solid fa-fire-burner"></i></div>
+                <div class="kpi-data">
+                    <h3>Kitchen Queue</h3>
+                    <p id="kpiPending">0</p>
+                </div>
+            </div>
+            <div class="kpi-card glass-panel">
+                <div class="kpi-icon customers-icon"><i class="fa-solid fa-users"></i></div>
+                <div class="kpi-data">
+                    <h3>Unique Customers</h3>
+                    <p id="kpiCustomers">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid Layout -->
+        <div class="dashboard-grid">
+            
+            <!-- Revenue Chart (CSS Based) -->
+            <div class="glass-panel chart-section col-span-2">
+                <div class="panel-header">
+                    <h2>Hourly Revenue Trend</h2>
+                    <span class="badge badge-success">+14% vs Yesterday</span>
+                </div>
+                <div class="css-bar-chart" id="revenueChart">
+                    <!-- Bars injected via JS -->
+                </div>
+            </div>
+            <div id="dailyAnalytics"></div>
+
+            <!-- Popular Items -->
+            <div class="glass-panel items-section">
+                <div class="panel-header">
+                    <h2>Top Menu Items</h2>
+                </div>
+                <div class="popular-items-list" id="popularItemsList">
+                    <!-- Items injected via JS -->
+                </div>
+            </div>
+
+            <!-- Recent Orders Table -->
+            <div class="glass-panel table-section col-span-2">
+                <div class="panel-header">
+                    <h2>Live Order Feed</h2>
+                    <button class="btn-text">View All</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Table</th>
+                                <th>Time</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Table rows injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Staff Monitoring -->
+            <div class="glass-panel staff-section">
+                <div class="panel-header">
+                    <h2>Active Staff</h2>
+                </div>
+                <div class="staff-list">
+                    <div class="staff-item">
+                        <div class="staff-avatar"><i class="fa-solid fa-hat-chef"></i></div>
+                        <div class="staff-info">
+                            <h4>Chef Admin</h4>
+                            <span>Kitchen - Active</span>
+                        </div>
+                        <div class="staff-status status-active"></div>
+                    </div>
+                    <div class="staff-item">
+                        <div class="staff-avatar"><i class="fa-solid fa-user-nurse"></i></div>
+                        <div class="staff-info">
+                            <h4>Service Staff 1</h4>
+                            <span>Floor - Active</span>
+                        </div>
+                        <div class="staff-status status-active"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="manager.js"></script>
+</body>
+</html>

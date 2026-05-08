@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chef Dashboard | Tadka Pickles CRM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="chef.css">
+</head>
+<body class="dark-theme">
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-toggle" id="mobileToggle">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon">
+                <i class="fa-solid fa-fire-burner"></i>
+            </div>
+            <h2>Kitchen Ops</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-filter="all">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard Overview</span>
+            </a>
+            <a href="#" class="nav-item" data-filter="pending">
+                <i class="fa-solid fa-bell"></i>
+                <span>New Orders</span>
+                <span class="badge badge-pending" id="countPending">0</span>
+            </a>
+            <a href="#" class="nav-item" data-filter="preparing">
+                <i class="fa-solid fa-fire"></i>
+                <span>Preparing</span>
+                <span class="badge badge-preparing" id="countPreparing">0</span>
+            </a>
+            <a href="#" class="nav-item" data-filter="ready">
+                <i class="fa-solid fa-check-double"></i>
+                <span>Ready for Service</span>
+                <span class="badge badge-ready" id="countReady">0</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>End Shift</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        
+        <!-- Dashboard Header -->
+        <header class="top-header">
+            <div class="header-info">
+                <h1 id="greetingText">Good Morning, Chef</h1>
+                <p>Here is your kitchen queue for today.</p>
+            </div>
+            <div class="header-profile">
+                <div class="profile-info">
+                    <span class="profile-name" id="profileName">Chef Admin</span>
+                    <span class="profile-role">Executive Chef</span>
+                </div>
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Orders Container -->
+        <div class="orders-container">
+            <div class="section-header">
+                <h2 id="currentViewTitle">All Active Orders</h2>
+                <button id="refreshOrders" class="btn-icon" aria-label="Refresh Orders">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+            
+            <!-- Order Grid -->
+            <div class="order-grid" id="orderGrid">
+                <!-- Orders will be injected here via JavaScript -->
+            </div>
+        </div>
+
+    </main>
+
+    <script src="chef.js"></script>
+</body>
+</html>
